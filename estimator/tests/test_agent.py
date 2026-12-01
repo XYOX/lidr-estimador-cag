@@ -174,3 +174,59 @@ async def test_invalid_final_answer_is_reported_not_raised() -> None:
     client = FakeClient([_response("r1", _message({"summary": "only"}))])
     result = await run_agent(client, "t", REGISTRY)
     assert result.stop_reason == "no_output" and result.estimate is None and result.warnings
+
+
+# ---- HTTP endpoint ----------------------------------------------------------
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.agent.router import get_agent_client, get_tool_registry  # noqa: E402
+from app.main import app  # noqa: E402
+
+LONG_TRANSCRIPT = "Discovery meeting about a logistics platform. " * 5
+
+
+def _endpoint(client_double):
+    app.dependency_overrides[get_agent_client] = lambda: client_double
+    app.dependency_overrides[get_tool_registry] = lambda: REGISTRY
+    return TestClient(app)
+
+
+def test_agent_endpoint_returns_estimate_and_trace() -> None:
+    fake = FakeClient([
+        _response("r1", _reasoning("search"), _call("search_budgets", {"query": "backend", "filters": None}, "c1")),
+        _response("r2", _call("calculate_estimate", {"components": [{"name": "b", "reference_amounts": [100.0]}]}, "c2")),
+        _response("r3", _message(dict(FINAL, total_hours=115.0))),
+    ])
+    try:
+        response = _endpoint(fake).post("/api/v1/estimate/agent", json={"transcript": LONG_TRANSCRIPT})
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["stop_reason"] == "completed" and body["estimate"]["total_hours"] == 115.0
+    assert [len(s["calls"]) for s in body["trace"]] == [1, 1, 0]
+
+
+def test_agent_endpoint_is_502_with_the_trace_when_the_loop_does_not_converge(monkeypatch) -> None:
+    monkeypatch.setenv("AGENT_MAX_ITERATIONS", "2")
+    from app.config import get_settings
+
+    get_settings.cache_clear()
+    fake = FakeClient([_response(f"r{i}", _call("search_budgets", {"query": "x", "filters": None}, f"c{i}")) for i in range(2)])
+    try:
+        response = _endpoint(fake).post("/api/v1/estimate/agent", json={"transcript": LONG_TRANSCRIPT})
+    finally:
+        app.dependency_overrides.clear()
+        get_settings.cache_clear()
+    assert response.status_code == 502
+    body = response.json()
+    assert body["stop_reason"] == "max_iterations" and body["estimate"] is None and len(body["trace"]) == 2
+
+
+def test_agent_endpoint_rejects_a_short_transcript() -> None:
+    try:
+        response = _endpoint(FakeClient([])).post("/api/v1/estimate/agent", json={"transcript": "too short"})
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 422

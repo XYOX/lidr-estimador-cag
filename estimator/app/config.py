@@ -86,6 +86,12 @@ class Settings(BaseSettings):
     GENERATION_MODEL: str = "gpt-4o-mini"
     GENERATION_TOP_K: int = 5
 
+    # --- Session 12 fields (estimation agent) ---
+    AGENT_MODEL: str = "gpt-5"
+    AGENT_REASONING_EFFORT: Literal["minimal", "low", "medium", "high"] = "medium"
+    # Safeguard against a loop that never converges (each iteration is one model call).
+    AGENT_MAX_ITERATIONS: int = 10
+
     @model_validator(mode="after")
     def validate_at_least_one_api_key(self) -> "Settings":
         """LiteLLM may try either provider via fallback, so we require at least one key."""

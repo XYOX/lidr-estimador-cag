@@ -11,6 +11,18 @@ uv run python -m app.agent.run exercises/session-12/sample_transcript_complex.tx
 # offline loop debugging with the course stub: add --stub; cheap debugging: --model gpt-5-mini --effort minimal
 ```
 
+The agent is also served by the AI service: `POST /api/v1/estimate/agent` with
+`{"transcript": "..."}` returns `{estimate, trace, stop_reason, warnings, iterations}`; the
+business backend does not see the loop. Model, effort and iteration cap come from
+`AGENT_MODEL`, `AGENT_REASONING_EFFORT` and `AGENT_MAX_ITERATIONS`. A run that does not end in
+a valid estimate is HTTP 502 with the trace, never a 200 with a null estimate.
+
+```bash
+uvicorn app.main:app --port 8000
+curl -X POST localhost:8000/api/v1/estimate/agent -H 'Content-Type: application/json' \
+  -d "$(python3 -c 'import json;print(json.dumps({"transcript": open("exercises/session-12/sample_transcript_complex.txt").read()}))')"
+```
+
 `search_budgets` wraps the Session 10 retrieval (hybrid + cross-encoder rerank) and
 `calculate_estimate` is deterministic (median of the references + 15% contingency; empty
 references cost 0 and are flagged `unbudgeted`, never an invented number).
