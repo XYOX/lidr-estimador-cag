@@ -151,3 +151,17 @@ def render_metadata_extraction_prompt(
     system = _env.get_template(f"metadata_extraction/{version}/system.j2").render(**context)
     user = _env.get_template(f"metadata_extraction/{version}/user.j2").render(**context)
     return system, user
+
+
+def render_rag_estimation_prompt(
+    *,
+    description: str,
+    context_block: str,
+    feedback: str | None = None,
+    version: str = "v1",
+) -> tuple[str, str]:
+    """Render the grounded RAG estimation prompts (line-level citations)."""
+    context = {"description": description, "context_block": context_block, "feedback": feedback}
+    system = _env.get_template(f"rag_estimation/{version}/system.j2").render(**context)
+    user = _env.get_template(f"rag_estimation/{version}/user.j2").render(**context)
+    return system, user

@@ -82,6 +82,10 @@ class Settings(BaseSettings):
     # Text search configuration of chunks.content_tsv. Must match the migration.
     FTS_CONFIG: str = "english"
 
+    # --- Session 11 fields (grounded generation with verifiable citations) ---
+    GENERATION_MODEL: str = "gpt-4o-mini"
+    GENERATION_TOP_K: int = 5
+
     @model_validator(mode="after")
     def validate_at_least_one_api_key(self) -> "Settings":
         """LiteLLM may try either provider via fallback, so we require at least one key."""

@@ -1,0 +1,383 @@
+[
+  [
+    {
+      "id": "ecommerce_loyalty",
+      "question": "Online store with a searchable product catalog, shopping cart checkout with card payments and a customer loyalty points program",
+      "answer": "Estimate for online store project with a searchable product catalog, shopping cart checkout, and customer loyalty points program.\nEstimated total: 900 hours.\n- loyalty program: 260 hours. The estimate for the loyalty program was derived from a similar e-commerce project which involved points accrual and redemption, tiers, and campaign rules. Sources: BUD-2024-031::LOYAL-003 (Estimated hours: 260)\n- product catalog: 300 hours. The estimate for the product catalog was taken from a project with a similar requirement, being searchable with filters and optimised images. Sources: BUD-2024-031::CAT-001 (Estimated hours: 300)\n- checkout: 340 hours. The checkout component estimate aligns with a similar e-commerce project that included cart functionality, address book, multiple payment methods, and order confirmation. Sources: BUD-2024-031::CART-002 (Estimated hours: 340)\n- authentication: insufficient data. There is insufficient data regarding an authentication system specific to this project; hence, it could not be estimated based on provided sources.\n- inventory sync: insufficient data. Insufficient data is available to estimate the inventory sync component for this project as it involves different operational scopes not detailed in the provided sources.",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-031::LOYAL-003\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Loyalty program\nDescription: Points accrual and redemption, tiers, and campaign rules configurable by marketing.\nTech stack: Node.js, PostgreSQL\nComplexity: medium\nEstimated hours: 260\n</source>",
+        "<source chunk_id=\"BUD-2024-031::CAT-001\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Product catalog\nDescription: Searchable catalog with faceted filters, variants and image optimisation.\nTech stack: Next.js, Elasticsearch\nComplexity: medium\nEstimated hours: 300\n</source>",
+        "<source chunk_id=\"BUD-2024-031::CART-002\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Checkout\nDescription: Cart, address book, multiple payment methods and order confirmation emails.\nTech stack: Next.js, Node.js, Stripe\nComplexity: high\nEstimated hours: 340\n</source>",
+        "<source chunk_id=\"BUD-2024-031::INV-004\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Inventory sync\nDescription: Nightly and event-driven stock synchronisation with the warehouse ERP.\nTech stack: Node.js, RabbitMQ\nComplexity: high\nEstimated hours: 440\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 900 hours. Product catalog with faceted search, variants and image optimisation: 300 hours (BUD-2024-031 CAT-001). Checkout with cart, address book, multiple payment methods and order confirmation emails: 340 hours (CART-002). Loyalty program with points accrual and redemption, tiers and marketing-configurable campaign rules: 260 hours (LOYAL-003). Inventory sync is not requested and is not included.",
+      "citations": {
+        "grounded": 3,
+        "dangling": 0,
+        "no_data": 2,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.9999999999666667,
+        "context_recall": 0.8
+      }
+    },
+    {
+      "id": "mobile_banking",
+      "question": "Mobile banking app where customers log in with biometrics, freeze their cards and send instant transfers",
+      "answer": "Estimate for mobile banking app including authentication, card management, and instant transfers.\nEstimated total: 1180 hours.\n- Instant transfers: 360 hours. The project requires real-time SEPA instant transfers, which matches the description from source. Sources: BUD-2024-014::PAY-002 (Estimated hours: 360)\n- Card management: 180 hours. The functionalities of freezing cards and managing limits align closely with the card management description from source. Sources: BUD-2024-014::CARD-003 (Estimated hours: 180)\n- Authentication backend: 220 hours. The need for biometrics and device binding are covered in the description of the authentication backend from source. Sources: BUD-2024-014::AUTH-001 (Estimated hours: 220)\n- Mobile client: 420 hours. The project requires an accessible mobile client for both iOS and Android, which matches the description from source. Sources: BUD-2024-014::UI-004 (Estimated hours: 420)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-014::PAY-002\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Instant transfers\nDescription: Real-time SEPA instant transfers with idempotency keys, limits per customer and fraud scoring hooks.\nTech stack: Node.js, Kafka, PostgreSQL\nComplexity: high\nEstimated hours: 360\n</source>",
+        "<source chunk_id=\"BUD-2024-014::CARD-003\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Card management\nDescription: Freeze, unfreeze and replace cards, view PIN securely and configure spending limits.\nTech stack: Flutter, Node.js\nComplexity: medium\nEstimated hours: 180\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>",
+        "<source chunk_id=\"BUD-2024-014::UI-004\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Mobile client\nDescription: Flutter client for iOS and Android with accessibility support and offline-friendly account overview.\nTech stack: Flutter, Dart\nComplexity: medium\nEstimated hours: 420\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 1180 hours. Authentication backend with OAuth 2.0, OpenID Connect, device binding and biometric re-authentication: 220 hours (BUD-2024-014 AUTH-001). Real-time instant transfers with idempotency keys, per-customer limits and fraud scoring hooks: 360 hours (PAY-002). Card management with freeze, unfreeze, replace and spending limits: 180 hours (CARD-003). Flutter mobile client for iOS and Android: 420 hours (UI-004).",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4430478344393316,
+        "context_precision": 0.3333333333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "telehealth",
+      "question": "Telehealth platform for private clinics: doctors publish availability, patients book appointments with reminders and attend video consultations",
+      "answer": "Estimate for Telehealth Platform Development\nEstimated total: 960 hours.\n- Teleconsultation: 320 hours. The teleconsultation functionality is consistent with the complexity and scope outlined in the source. Sources: BUD-2023-087::VIDEO-002 (Estimated hours: 320)\n- Appointment scheduling: 240 hours. The appointment scheduling features align closely with the described functionality and complexity in the source. Sources: BUD-2023-087::SCHED-001 (Estimated hours: 240)\n- Billing: 120 hours. Billing requirements match those specified in the source for similar healthtech projects. Sources: BUD-2023-087::BILL-004 (Estimated hours: 120)\n- Medical records: 280 hours. The complexity of medical records management is in line with the expectations set forth in the source. Sources: BUD-2023-087::EHR-003 (Estimated hours: 280)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2023-087::VIDEO-002\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Teleconsultation\nDescription: Browser video calls between doctor and patient with waiting room and session recording consent.\nTech stack: React, WebRTC, Twilio\nComplexity: high\nEstimated hours: 320\n</source>",
+        "<source chunk_id=\"BUD-2023-087::SCHED-001\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Appointment scheduling\nDescription: Calendar with doctor availability, automatic reminders by SMS and email, and rescheduling rules.\nTech stack: React, Django, PostgreSQL\nComplexity: medium\nEstimated hours: 240\n</source>",
+        "<source chunk_id=\"BUD-2023-087::BILL-004\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Billing\nDescription: Invoicing per consultation with tax receipts and payment links.\nTech stack: Django, Stripe\nComplexity: low\nEstimated hours: 120\n</source>",
+        "<source chunk_id=\"BUD-2023-087::EHR-003\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Medical records\nDescription: Structured patient records with role-based access, audit trail and export to PDF.\nTech stack: Django, PostgreSQL\nComplexity: high\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2023-019::QUIZ-002\" document_id=\"BUD-2023-019\">\n[Project: Online learning platform with courses, quizzes and certificates]\n[Client sector: education | Year: 2023 | Main tech: Vue.js]\n\nComponent: Quizzes and grading\nDescription: Question banks, timed quizzes with automatic grading and attempt analytics.\nTech stack: Vue.js, PostgreSQL\nComplexity: medium\nEstimated hours: 220\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 560 hours. Appointment scheduling with doctor availability calendar, automatic SMS and email reminders and rescheduling rules: 240 hours (BUD-2023-087 SCHED-001). Browser-based teleconsultation with video calls, waiting room and session recording consent: 320 hours (VIDEO-002). Medical records and billing are not requested and are not included.",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.8823529411764706,
+        "answer_relevancy": 0.4840200150929807,
+        "context_precision": 0.999999999975,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "id": "jwt_rbac",
+      "question": "Authentication service issuing JWT tokens with role-based authorization for dispatchers, drivers and administrators",
+      "answer": "Estimate for the authentication service issuing JWT tokens with role-based authorization for dispatchers, drivers, and administrators.\nEstimated total: 120 hours.\n- Authentication backend: 120 hours. The project requires a JWT-based authorization service similar to the one described in the source, which has a medium complexity. The estimated hours are taken directly from the first source as the project complexity aligns with it. Sources: BUD-2022-052::AUTH-004 (Estimated hours: 120)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2022-052::AUTH-004\" document_id=\"BUD-2022-052\">\n[Project: Fleet tracking and delivery route optimisation dashboard]\n[Client sector: logistics | Year: 2022 | Main tech: Python]\n\nComponent: Authentication backend\nDescription: JWT-based authorization service with roles for dispatchers, drivers and administrators.\nTech stack: Python, FastAPI\nComplexity: medium\nEstimated hours: 120\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>",
+        "<source chunk_id=\"BUD-2023-087::EHR-003\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Medical records\nDescription: Structured patient records with role-based access, audit trail and export to PDF.\nTech stack: Django, PostgreSQL\nComplexity: high\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2023-019::COURSE-001\" document_id=\"BUD-2023-019\">\n[Project: Online learning platform with courses, quizzes and certificates]\n[Client sector: education | Year: 2023 | Main tech: Vue.js]\n\nComponent: Course authoring\nDescription: Editor to create lessons with video, rich text and downloadable resources.\nTech stack: Vue.js, Node.js, S3\nComplexity: medium\nEstimated hours: 260\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 120 to 220 hours. A JWT-based authorization service with roles for dispatchers, drivers and administrators is about 120 hours (BUD-2022-052 AUTH-004). If OAuth-style login with refresh tokens is also needed, the comparable authentication backend adds up to 220 hours (BUD-2024-014 AUTH-001); the expected single-service figure is about 120 hours.",
+      "citations": {
+        "grounded": 1,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.6123953363033099,
+        "context_precision": 0.99999999995,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "id": "insurance_claims",
+      "question": "Insurance claims system that extracts data from uploaded invoices and police reports and automatically routes claims to adjusters by fraud risk",
+      "answer": "Estimate for the insurance claims system project based on historical data.\nEstimated total: 1100 hours.\n- Automated triage: 340 hours. This component is directly supported by available data describing an automated triage system to route claims by fraud risk. Sources: BUD-2024-066::TRIAGE-003 (Estimated hours: 340)\n- Document extraction: 380 hours. This component relates to extracting data from invoices and police reports, which aligns closely with the historical data on document extraction. Sources: BUD-2024-066::OCR-002 (Estimated hours: 380)\n- Claim intake form: 280 hours. The project specifies a multi-step claim submission process, which is similar to the historical estimate for the Claims intake form. Sources: BUD-2024-066::INTAKE-001 (Estimated hours: 280)\n- Customer notifications: 100 hours. The project involves updates via email and messaging, corresponding well to the historical data for customer notifications. Sources: BUD-2024-066::NOTIF-004 (Estimated hours: 100)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-066::TRIAGE-003\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Automated triage\nDescription: Rules and a classification model to route claims to adjusters by severity and fraud risk.\nTech stack: Python, scikit-learn\nComplexity: high\nEstimated hours: 340\n</source>",
+        "<source chunk_id=\"BUD-2024-066::OCR-002\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Document extraction\nDescription: OCR and field extraction from invoices and police reports with confidence scores.\nTech stack: Python, Tesseract\nComplexity: high\nEstimated hours: 380\n</source>",
+        "<source chunk_id=\"BUD-2024-066::INTAKE-001\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Claim intake form\nDescription: Multi-step claim submission with validation, draft saving and photo upload from mobile.\nTech stack: Angular, Java, PostgreSQL\nComplexity: medium\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>",
+        "<source chunk_id=\"BUD-2022-052::ROUTE-002\" document_id=\"BUD-2022-052\">\n[Project: Fleet tracking and delivery route optimisation dashboard]\n[Client sector: logistics | Year: 2022 | Main tech: Python]\n\nComponent: Route optimisation\nDescription: Daily route planning with time windows and capacity constraints using a vehicle routing solver.\nTech stack: Python, OR-Tools\nComplexity: high\nEstimated hours: 420\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 1000 hours. Multi-step claim intake form with validation, draft saving and photo upload: 280 hours (BUD-2024-066 INTAKE-001). OCR and field extraction from invoices and police reports with confidence scores: 380 hours (OCR-002). Automated triage with rules and a classification model routing claims to adjusters by severity and fraud risk: 340 hours (TRIAGE-003). Customer notifications are not requested and are not included.",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.7058823529411765,
+        "answer_relevancy": 0.48021656173876165,
+        "context_precision": 0.9999999999666667,
+        "context_recall": 0.6
+      }
+    }
+  ],
+  [
+    {
+      "id": "ecommerce_loyalty",
+      "question": "Online store with a searchable product catalog, shopping cart checkout with card payments and a customer loyalty points program",
+      "answer": "Estimate for online store project with loyalty program, product catalog, and checkout.\nEstimated total: 900 hours.\n- Loyalty program: 260 hours. The loyalty program is similar in complexity and features to the one in the source, with points accrual and redemption. Sources: BUD-2024-031::LOYAL-003 (Estimated hours: 260)\n- Product catalog: 300 hours. The product catalog in this project involves a searchable catalog with similar complexity features as the source. Sources: BUD-2024-031::CAT-001 (Estimated hours: 300)\n- Checkout: 340 hours. The checkout feature includes multiple payment methods and other functionalities that align closely with the source's description. Sources: BUD-2024-031::CART-002 (Estimated hours: 340)\n- Authentication backend: insufficient data. There is no supporting source for authentication specific to this project, resulting in insufficient data.\n- Inventory sync: insufficient data. Inventory sync is not included in the project description, resulting in insufficient data.",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-031::LOYAL-003\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Loyalty program\nDescription: Points accrual and redemption, tiers, and campaign rules configurable by marketing.\nTech stack: Node.js, PostgreSQL\nComplexity: medium\nEstimated hours: 260\n</source>",
+        "<source chunk_id=\"BUD-2024-031::CAT-001\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Product catalog\nDescription: Searchable catalog with faceted filters, variants and image optimisation.\nTech stack: Next.js, Elasticsearch\nComplexity: medium\nEstimated hours: 300\n</source>",
+        "<source chunk_id=\"BUD-2024-031::CART-002\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Checkout\nDescription: Cart, address book, multiple payment methods and order confirmation emails.\nTech stack: Next.js, Node.js, Stripe\nComplexity: high\nEstimated hours: 340\n</source>",
+        "<source chunk_id=\"BUD-2024-031::INV-004\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Inventory sync\nDescription: Nightly and event-driven stock synchronisation with the warehouse ERP.\nTech stack: Node.js, RabbitMQ\nComplexity: high\nEstimated hours: 440\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 900 hours. Product catalog with faceted search, variants and image optimisation: 300 hours (BUD-2024-031 CAT-001). Checkout with cart, address book, multiple payment methods and order confirmation emails: 340 hours (CART-002). Loyalty program with points accrual and redemption, tiers and marketing-configurable campaign rules: 260 hours (LOYAL-003). Inventory sync is not requested and is not included.",
+      "citations": {
+        "grounded": 3,
+        "dangling": 0,
+        "no_data": 2,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.6842105263157895,
+        "answer_relevancy": 0.6149564060973104,
+        "context_precision": 0.9999999999666667,
+        "context_recall": 0.6
+      }
+    },
+    {
+      "id": "mobile_banking",
+      "question": "Mobile banking app where customers log in with biometrics, freeze their cards and send instant transfers",
+      "answer": "Estimate for mobile banking app project with biometrics, card management, and instant transfers.\nEstimated total: 1180 hours.\n- instant transfers: 360 hours. The project includes real-time instant transfers similar to the referenced source. Sources: BUD-2024-014::PAY-002 (Estimated hours: 360)\n- card management: 180 hours. The project features card freezing, comparable to the referenced card management component. Sources: BUD-2024-014::CARD-003 (Estimated hours: 180)\n- authentication backend: 220 hours. Biometric login aligns with the complexity and hours estimated for the authentication backend. Sources: BUD-2024-014::AUTH-001 (Estimated hours: 220)\n- mobile client: 420 hours. The mobile client development estimated hours apply to this project as it involves Flutter for both iOS and Android. Sources: BUD-2024-014::UI-004 (Estimated hours: 420)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-014::PAY-002\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Instant transfers\nDescription: Real-time SEPA instant transfers with idempotency keys, limits per customer and fraud scoring hooks.\nTech stack: Node.js, Kafka, PostgreSQL\nComplexity: high\nEstimated hours: 360\n</source>",
+        "<source chunk_id=\"BUD-2024-014::CARD-003\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Card management\nDescription: Freeze, unfreeze and replace cards, view PIN securely and configure spending limits.\nTech stack: Flutter, Node.js\nComplexity: medium\nEstimated hours: 180\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>",
+        "<source chunk_id=\"BUD-2024-014::UI-004\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Mobile client\nDescription: Flutter client for iOS and Android with accessibility support and offline-friendly account overview.\nTech stack: Flutter, Dart\nComplexity: medium\nEstimated hours: 420\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 1180 hours. Authentication backend with OAuth 2.0, OpenID Connect, device binding and biometric re-authentication: 220 hours (BUD-2024-014 AUTH-001). Real-time instant transfers with idempotency keys, per-customer limits and fraud scoring hooks: 360 hours (PAY-002). Card management with freeze, unfreeze, replace and spending limits: 180 hours (CARD-003). Flutter mobile client for iOS and Android: 420 hours (UI-004).",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.8571428571428571,
+        "answer_relevancy": 0.619815310159047,
+        "context_precision": 0.3333333333,
+        "context_recall": 0.8
+      }
+    },
+    {
+      "id": "telehealth",
+      "question": "Telehealth platform for private clinics: doctors publish availability, patients book appointments with reminders and attend video consultations",
+      "answer": "Estimate for the Telehealth platform project based on historical data.\nEstimated total: 960 hours.\n- Teleconsultation: 320 hours. This component's estimated hours are directly based on the previous project with the same complexity and technology stack requirements. Sources: BUD-2023-087::VIDEO-002 (Estimated hours: 320)\n- Appointment scheduling: 240 hours. This component's estimated hours come from a similar previous project that involves medium complexity and the same tech stack. Sources: BUD-2023-087::SCHED-001 (Estimated hours: 240)\n- Billing: 120 hours. Estimated hours are drawn from the previous billing component, which is considered low complexity and aligns with the current project requirements. Sources: BUD-2023-087::BILL-004 (Estimated hours: 120)\n- Medical records: 280 hours. This estimation reflects the requirements for structured patient records, which share high complexity similar to historical data from a previous project. Sources: BUD-2023-087::EHR-003 (Estimated hours: 280)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2023-087::VIDEO-002\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Teleconsultation\nDescription: Browser video calls between doctor and patient with waiting room and session recording consent.\nTech stack: React, WebRTC, Twilio\nComplexity: high\nEstimated hours: 320\n</source>",
+        "<source chunk_id=\"BUD-2023-087::SCHED-001\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Appointment scheduling\nDescription: Calendar with doctor availability, automatic reminders by SMS and email, and rescheduling rules.\nTech stack: React, Django, PostgreSQL\nComplexity: medium\nEstimated hours: 240\n</source>",
+        "<source chunk_id=\"BUD-2023-087::BILL-004\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Billing\nDescription: Invoicing per consultation with tax receipts and payment links.\nTech stack: Django, Stripe\nComplexity: low\nEstimated hours: 120\n</source>",
+        "<source chunk_id=\"BUD-2023-087::EHR-003\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Medical records\nDescription: Structured patient records with role-based access, audit trail and export to PDF.\nTech stack: Django, PostgreSQL\nComplexity: high\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2023-019::QUIZ-002\" document_id=\"BUD-2023-019\">\n[Project: Online learning platform with courses, quizzes and certificates]\n[Client sector: education | Year: 2023 | Main tech: Vue.js]\n\nComponent: Quizzes and grading\nDescription: Question banks, timed quizzes with automatic grading and attempt analytics.\nTech stack: Vue.js, PostgreSQL\nComplexity: medium\nEstimated hours: 220\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 560 hours. Appointment scheduling with doctor availability calendar, automatic SMS and email reminders and rescheduling rules: 240 hours (BUD-2023-087 SCHED-001). Browser-based teleconsultation with video calls, waiting room and session recording consent: 320 hours (VIDEO-002). Medical records and billing are not requested and are not included.",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.5333333333333333,
+        "answer_relevancy": 0.4476332222113843,
+        "context_precision": 0.9166666666361111,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "id": "jwt_rbac",
+      "question": "Authentication service issuing JWT tokens with role-based authorization for dispatchers, drivers and administrators",
+      "answer": "Estimate for authentication service issuing JWT tokens with role-based authorization.\nEstimated total: 120 hours.\n- authentication backend: 120 hours. The project involves issuing JWT tokens with role-based authorization similar to the component described in the source, which specifically mentions JWT-based authorization service with roles for dispatchers, drivers and administrators. Since both components focus on JWT authentication with role management, the estimate remains unchanged. Sources: BUD-2022-052::AUTH-004 (Estimated hours: 120)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2022-052::AUTH-004\" document_id=\"BUD-2022-052\">\n[Project: Fleet tracking and delivery route optimisation dashboard]\n[Client sector: logistics | Year: 2022 | Main tech: Python]\n\nComponent: Authentication backend\nDescription: JWT-based authorization service with roles for dispatchers, drivers and administrators.\nTech stack: Python, FastAPI\nComplexity: medium\nEstimated hours: 120\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>",
+        "<source chunk_id=\"BUD-2023-087::EHR-003\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Medical records\nDescription: Structured patient records with role-based access, audit trail and export to PDF.\nTech stack: Django, PostgreSQL\nComplexity: high\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2023-019::COURSE-001\" document_id=\"BUD-2023-019\">\n[Project: Online learning platform with courses, quizzes and certificates]\n[Client sector: education | Year: 2023 | Main tech: Vue.js]\n\nComponent: Course authoring\nDescription: Editor to create lessons with video, rich text and downloadable resources.\nTech stack: Vue.js, Node.js, S3\nComplexity: medium\nEstimated hours: 260\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 120 to 220 hours. A JWT-based authorization service with roles for dispatchers, drivers and administrators is about 120 hours (BUD-2022-052 AUTH-004). If OAuth-style login with refresh tokens is also needed, the comparable authentication backend adds up to 220 hours (BUD-2024-014 AUTH-001); the expected single-service figure is about 120 hours.",
+      "citations": {
+        "grounded": 1,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.6666666666666666,
+        "answer_relevancy": 0.6123858969123717,
+        "context_precision": 0.9999999999,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "id": "insurance_claims",
+      "question": "Insurance claims system that extracts data from uploaded invoices and police reports and automatically routes claims to adjusters by fraud risk",
+      "answer": "Estimate for the insurance claims system, focusing on invoice data extraction and fraud risk routing.\nEstimated total: 1100 hours.\n- Automated triage: 340 hours. This aligns closely with the historical estimate for similar functionality in the claims intake portal, specifically focusing on the routing of claims by fraud risk. Sources: BUD-2024-066::TRIAGE-003 (Estimated hours: 340)\n- Document extraction: 380 hours. Based on historical data for similar functionality, document extraction from invoices and reports fits well into this project description. Sources: BUD-2024-066::OCR-002 (Estimated hours: 380)\n- Claim intake form: 280 hours. The functionality described is similar to the claim intake form estimated in the historical data, which includes multi-step submission and validation. Sources: BUD-2024-066::INTAKE-001 (Estimated hours: 280)\n- Customer notifications: 100 hours. The notifications component aligns with the historical estimate for status updates through different channels. Sources: BUD-2024-066::NOTIF-004 (Estimated hours: 100)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-066::TRIAGE-003\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Automated triage\nDescription: Rules and a classification model to route claims to adjusters by severity and fraud risk.\nTech stack: Python, scikit-learn\nComplexity: high\nEstimated hours: 340\n</source>",
+        "<source chunk_id=\"BUD-2024-066::OCR-002\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Document extraction\nDescription: OCR and field extraction from invoices and police reports with confidence scores.\nTech stack: Python, Tesseract\nComplexity: high\nEstimated hours: 380\n</source>",
+        "<source chunk_id=\"BUD-2024-066::INTAKE-001\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Claim intake form\nDescription: Multi-step claim submission with validation, draft saving and photo upload from mobile.\nTech stack: Angular, Java, PostgreSQL\nComplexity: medium\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>",
+        "<source chunk_id=\"BUD-2022-052::ROUTE-002\" document_id=\"BUD-2022-052\">\n[Project: Fleet tracking and delivery route optimisation dashboard]\n[Client sector: logistics | Year: 2022 | Main tech: Python]\n\nComponent: Route optimisation\nDescription: Daily route planning with time windows and capacity constraints using a vehicle routing solver.\nTech stack: Python, OR-Tools\nComplexity: high\nEstimated hours: 420\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 1000 hours. Multi-step claim intake form with validation, draft saving and photo upload: 280 hours (BUD-2024-066 INTAKE-001). OCR and field extraction from invoices and police reports with confidence scores: 380 hours (OCR-002). Automated triage with rules and a classification model routing claims to adjusters by severity and fraud risk: 340 hours (TRIAGE-003). Customer notifications are not requested and are not included.",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.6714267342438928,
+        "context_precision": 0.999999999975,
+        "context_recall": 0.6
+      }
+    }
+  ],
+  [
+    {
+      "id": "ecommerce_loyalty",
+      "question": "Online store with a searchable product catalog, shopping cart checkout with card payments and a customer loyalty points program",
+      "answer": "Estimate for online store project with product catalog, checkout, and loyalty points program.\nEstimated total: 900 hours.\n- Loyalty program: 260 hours. The loyalty program will require points accrual, redemption, tiers, and campaign rules, as described in the source, which matches the project's requirements. Sources: BUD-2024-031::LOYAL-003 (Estimated hours: 260)\n- Product catalog: 300 hours. The product catalog is described as searchable with faceted filters and image optimisation, matching the needs of the online store. Sources: BUD-2024-031::CAT-001 (Estimated hours: 300)\n- Checkout: 340 hours. The checkout process involves a cart, address book, multiple payment methods and order confirmation emails, as detailed in the source, which aligns with project scope. Sources: BUD-2024-031::CART-002 (Estimated hours: 340)\n- Authentication backend: insufficient data. There is insufficient data for estimating the authentication requirements specific to this online store since the sources do not cover this aspect of the project.\n- Inventory sync: insufficient data. There is insufficient data regarding inventory management for this online store as it is not mentioned in the project scope or the relevant sources.",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-031::LOYAL-003\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Loyalty program\nDescription: Points accrual and redemption, tiers, and campaign rules configurable by marketing.\nTech stack: Node.js, PostgreSQL\nComplexity: medium\nEstimated hours: 260\n</source>",
+        "<source chunk_id=\"BUD-2024-031::CAT-001\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Product catalog\nDescription: Searchable catalog with faceted filters, variants and image optimisation.\nTech stack: Next.js, Elasticsearch\nComplexity: medium\nEstimated hours: 300\n</source>",
+        "<source chunk_id=\"BUD-2024-031::CART-002\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Checkout\nDescription: Cart, address book, multiple payment methods and order confirmation emails.\nTech stack: Next.js, Node.js, Stripe\nComplexity: high\nEstimated hours: 340\n</source>",
+        "<source chunk_id=\"BUD-2024-031::INV-004\" document_id=\"BUD-2024-031\">\n[Project: E-commerce storefront with loyalty program and inventory sync]\n[Client sector: retail | Year: 2024 | Main tech: Next.js]\n\nComponent: Inventory sync\nDescription: Nightly and event-driven stock synchronisation with the warehouse ERP.\nTech stack: Node.js, RabbitMQ\nComplexity: high\nEstimated hours: 440\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 900 hours. Product catalog with faceted search, variants and image optimisation: 300 hours (BUD-2024-031 CAT-001). Checkout with cart, address book, multiple payment methods and order confirmation emails: 340 hours (CART-002). Loyalty program with points accrual and redemption, tiers and marketing-configurable campaign rules: 260 hours (LOYAL-003). Inventory sync is not requested and is not included.",
+      "citations": {
+        "grounded": 3,
+        "dangling": 0,
+        "no_data": 2,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.9444444444444444,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.9999999999666667,
+        "context_recall": 0.6
+      }
+    },
+    {
+      "id": "mobile_banking",
+      "question": "Mobile banking app where customers log in with biometrics, freeze their cards and send instant transfers",
+      "answer": "Estimate for a mobile banking app with biometrics, card freezing, and instant transfers based on historical budget components.\nEstimated total: 1180 hours.\n- Instant transfers: 360 hours. The project description specifies real-time transfers, which aligns well with the described complexity of 'high'. The hours are directly taken from the historical estimate. Sources: BUD-2024-014::PAY-002 (Estimated hours: 360)\n- Card management: 180 hours. Freezing cards and managing them aligns with the 'Card management' component, which has a medium complexity. Sources: BUD-2024-014::CARD-003 (Estimated hours: 180)\n- Authentication backend: 220 hours. The project specifies logging in with biometrics, which necessitates a robust authentication system, matching the complexity of 'high' in the historical estimate. Sources: BUD-2024-014::AUTH-001 (Estimated hours: 220)\n- Mobile client: 420 hours. The description indicates a mobile application which is supported by the existing estimate for the 'Mobile client' in terms of technology and complexity. Sources: BUD-2024-014::UI-004 (Estimated hours: 420)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-014::PAY-002\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Instant transfers\nDescription: Real-time SEPA instant transfers with idempotency keys, limits per customer and fraud scoring hooks.\nTech stack: Node.js, Kafka, PostgreSQL\nComplexity: high\nEstimated hours: 360\n</source>",
+        "<source chunk_id=\"BUD-2024-014::CARD-003\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Card management\nDescription: Freeze, unfreeze and replace cards, view PIN securely and configure spending limits.\nTech stack: Flutter, Node.js\nComplexity: medium\nEstimated hours: 180\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>",
+        "<source chunk_id=\"BUD-2024-014::UI-004\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Mobile client\nDescription: Flutter client for iOS and Android with accessibility support and offline-friendly account overview.\nTech stack: Flutter, Dart\nComplexity: medium\nEstimated hours: 420\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 1180 hours. Authentication backend with OAuth 2.0, OpenID Connect, device binding and biometric re-authentication: 220 hours (BUD-2024-014 AUTH-001). Real-time instant transfers with idempotency keys, per-customer limits and fraud scoring hooks: 360 hours (PAY-002). Card management with freeze, unfreeze, replace and spending limits: 180 hours (CARD-003). Flutter mobile client for iOS and Android: 420 hours (UI-004).",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.6944604113142182,
+        "context_precision": 0.3333333333,
+        "context_recall": 1.0
+      }
+    },
+    {
+      "id": "telehealth",
+      "question": "Telehealth platform for private clinics: doctors publish availability, patients book appointments with reminders and attend video consultations",
+      "answer": "Estimate for telehealth platform\nEstimated total: 960 hours.\n- Teleconsultation: 320 hours. The teleconsultation component matches closely with the historical project supporting video consultations. Sources: BUD-2023-087::VIDEO-002 (Estimated hours: 320)\n- Appointment scheduling: 240 hours. The appointment scheduling feature aligns well with historical data on scheduling systems, including reminders. Sources: BUD-2023-087::SCHED-001 (Estimated hours: 240)\n- Billing: 120 hours. Billing components are successfully supported by a similar historical estimate concerning invoicing and payment links. Sources: BUD-2023-087::BILL-004 (Estimated hours: 120)\n- Medical records: 280 hours. The medical records component is based on historical data covering similar features like access control and record management. Sources: BUD-2023-087::EHR-003 (Estimated hours: 280)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2023-087::VIDEO-002\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Teleconsultation\nDescription: Browser video calls between doctor and patient with waiting room and session recording consent.\nTech stack: React, WebRTC, Twilio\nComplexity: high\nEstimated hours: 320\n</source>",
+        "<source chunk_id=\"BUD-2023-087::SCHED-001\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Appointment scheduling\nDescription: Calendar with doctor availability, automatic reminders by SMS and email, and rescheduling rules.\nTech stack: React, Django, PostgreSQL\nComplexity: medium\nEstimated hours: 240\n</source>",
+        "<source chunk_id=\"BUD-2023-087::BILL-004\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Billing\nDescription: Invoicing per consultation with tax receipts and payment links.\nTech stack: Django, Stripe\nComplexity: low\nEstimated hours: 120\n</source>",
+        "<source chunk_id=\"BUD-2023-087::EHR-003\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Medical records\nDescription: Structured patient records with role-based access, audit trail and export to PDF.\nTech stack: Django, PostgreSQL\nComplexity: high\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2023-019::QUIZ-002\" document_id=\"BUD-2023-019\">\n[Project: Online learning platform with courses, quizzes and certificates]\n[Client sector: education | Year: 2023 | Main tech: Vue.js]\n\nComponent: Quizzes and grading\nDescription: Question banks, timed quizzes with automatic grading and attempt analytics.\nTech stack: Vue.js, PostgreSQL\nComplexity: medium\nEstimated hours: 220\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 560 hours. Appointment scheduling with doctor availability calendar, automatic SMS and email reminders and rescheduling rules: 240 hours (BUD-2023-087 SCHED-001). Browser-based teleconsultation with video calls, waiting room and session recording consent: 320 hours (VIDEO-002). Medical records and billing are not requested and are not included.",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.7142857142857143,
+        "answer_relevancy": 0.4584687868492653,
+        "context_precision": 0.9166666666361111,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "id": "jwt_rbac",
+      "question": "Authentication service issuing JWT tokens with role-based authorization for dispatchers, drivers and administrators",
+      "answer": "Estimate for authentication service issuing JWT tokens with role-based authorization for dispatchers, drivers, and administrators.\nEstimated total: 120 hours.\n- Authentication backend: 120 hours. The project requires a JWT-based authorization service with roles for dispatchers, drivers, and administrators, which closely matches the description provided in source BUD-2022-052::AUTH-004. The complexity is medium, aligned with the estimate. Sources: BUD-2022-052::AUTH-004 (Estimated hours: 120)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2022-052::AUTH-004\" document_id=\"BUD-2022-052\">\n[Project: Fleet tracking and delivery route optimisation dashboard]\n[Client sector: logistics | Year: 2022 | Main tech: Python]\n\nComponent: Authentication backend\nDescription: JWT-based authorization service with roles for dispatchers, drivers and administrators.\nTech stack: Python, FastAPI\nComplexity: medium\nEstimated hours: 120\n</source>",
+        "<source chunk_id=\"BUD-2024-014::AUTH-001\" document_id=\"BUD-2024-014\">\n[Project: Mobile banking app with instant transfers and card management]\n[Client sector: fintech | Year: 2024 | Main tech: Flutter]\n\nComponent: Authentication backend\nDescription: OAuth 2.0 and OpenID Connect login with refresh tokens, device binding and biometric re-authentication for retail banking customers.\nTech stack: Node.js, PostgreSQL, Keycloak\nComplexity: high\nEstimated hours: 220\n</source>",
+        "<source chunk_id=\"BUD-2023-087::EHR-003\" document_id=\"BUD-2023-087\">\n[Project: Patient scheduling and teleconsultation platform for private clinics]\n[Client sector: healthtech | Year: 2023 | Main tech: React]\n\nComponent: Medical records\nDescription: Structured patient records with role-based access, audit trail and export to PDF.\nTech stack: Django, PostgreSQL\nComplexity: high\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2023-019::COURSE-001\" document_id=\"BUD-2023-019\">\n[Project: Online learning platform with courses, quizzes and certificates]\n[Client sector: education | Year: 2023 | Main tech: Vue.js]\n\nComponent: Course authoring\nDescription: Editor to create lessons with video, rich text and downloadable resources.\nTech stack: Vue.js, Node.js, S3\nComplexity: medium\nEstimated hours: 260\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 120 to 220 hours. A JWT-based authorization service with roles for dispatchers, drivers and administrators is about 120 hours (BUD-2022-052 AUTH-004). If OAuth-style login with refresh tokens is also needed, the comparable authentication backend adds up to 220 hours (BUD-2024-014 AUTH-001); the expected single-service figure is about 120 hours.",
+      "citations": {
+        "grounded": 1,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.875,
+        "answer_relevancy": 0.6123488040470821,
+        "context_precision": 0.9999999999,
+        "context_recall": 0.5
+      }
+    },
+    {
+      "id": "insurance_claims",
+      "question": "Insurance claims system that extracts data from uploaded invoices and police reports and automatically routes claims to adjusters by fraud risk",
+      "answer": "Estimate for the insurance claims system project based on historical data.\nEstimated total: 1100 hours.\n- Automated triage: 340 hours. This component directly matches the automated triage in our project description, with a clear similarity in complexity and functionality. Sources: BUD-2024-066::TRIAGE-003 (Estimated hours: 340)\n- Document extraction: 380 hours. The project requires OCR for data extraction from invoices and police reports, aligning with this source's specifications and hours estimate. Sources: BUD-2024-066::OCR-002 (Estimated hours: 380)\n- Claim intake form: 280 hours. The claim submission described in the project requires a multi-step form, which corresponds with the hours from this source. Sources: BUD-2024-066::INTAKE-001 (Estimated hours: 280)\n- Customer notifications: 100 hours. Sending updates about the claim lifecycle matches the notifications component listed in this source, which specifies similar functionality. Sources: BUD-2024-066::NOTIF-004 (Estimated hours: 100)",
+      "contexts": [
+        "<source chunk_id=\"BUD-2024-066::TRIAGE-003\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Automated triage\nDescription: Rules and a classification model to route claims to adjusters by severity and fraud risk.\nTech stack: Python, scikit-learn\nComplexity: high\nEstimated hours: 340\n</source>",
+        "<source chunk_id=\"BUD-2024-066::OCR-002\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Document extraction\nDescription: OCR and field extraction from invoices and police reports with confidence scores.\nTech stack: Python, Tesseract\nComplexity: high\nEstimated hours: 380\n</source>",
+        "<source chunk_id=\"BUD-2024-066::INTAKE-001\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Claim intake form\nDescription: Multi-step claim submission with validation, draft saving and photo upload from mobile.\nTech stack: Angular, Java, PostgreSQL\nComplexity: medium\nEstimated hours: 280\n</source>",
+        "<source chunk_id=\"BUD-2024-066::NOTIF-004\" document_id=\"BUD-2024-066\">\n[Project: Claims intake portal with document upload and automated triage]\n[Client sector: insurance | Year: 2024 | Main tech: Angular]\n\nComponent: Customer notifications\nDescription: Status updates by email and WhatsApp throughout the claim lifecycle.\nTech stack: Java, Twilio\nComplexity: low\nEstimated hours: 100\n</source>",
+        "<source chunk_id=\"BUD-2022-052::ROUTE-002\" document_id=\"BUD-2022-052\">\n[Project: Fleet tracking and delivery route optimisation dashboard]\n[Client sector: logistics | Year: 2022 | Main tech: Python]\n\nComponent: Route optimisation\nDescription: Daily route planning with time windows and capacity constraints using a vehicle routing solver.\nTech stack: Python, OR-Tools\nComplexity: high\nEstimated hours: 420\n</source>"
+      ],
+      "ground_truth": "Estimated total: about 1000 hours. Multi-step claim intake form with validation, draft saving and photo upload: 280 hours (BUD-2024-066 INTAKE-001). OCR and field extraction from invoices and police reports with confidence scores: 380 hours (OCR-002). Automated triage with rules and a classification model routing claims to adjusters by severity and fraud risk: 340 hours (TRIAGE-003). Customer notifications are not requested and are not included.",
+      "citations": {
+        "grounded": 4,
+        "dangling": 0,
+        "no_data": 0,
+        "retried": false
+      },
+      "scores": {
+        "faithfulness": 0.8888888888888888,
+        "answer_relevancy": 0.48021656173876165,
+        "context_precision": 0.999999999975,
+        "context_recall": 0.6
+      }
+    }
+  ]
+]
