@@ -1,0 +1,77 @@
+thread_id=est-complex-001 model=gpt-5-mini effort=low
+NODE extract_requirements         12.1s  -> requirements=15 items
+NODE classify_components          10.6s  -> components=6 items
+NODE search_budgets               14.3s  -> budget_matches=30 items
+NODE generate_estimate            13.6s  -> estimate={'summary': 'Selected historical chunks 
+NODE validate_and_consolidate      0.0s  -> errors=1 items
+NODE finalize_needs_review         0.0s  -> status=needs_review
+TOTAL 50.6s
+STATUS needs_review
+  issue: 'Technical Architecture & Infrastructure' has no comparable historical precedent (unbudgeted)
+{
+  "summary": "Selected historical chunks that are directly comparable by functionality and scope: backend auth and reporting for the Business Core; ERP stock sync for SAP integration; a cross-platform offline-friendly Flutter client plus driver-role auth for the Mobile App; delivery reporting for Analytics; a single comparable legacy-replacement chunk for Platform Consolidation; no direct precedents for Technical Architecture so left unreferenced.",
+  "components": [
+    {
+      "name": "Backend Business Core",
+      "estimated_hours": 149.5,
+      "reference_budget_ids": [
+        "BUD-2022-052"
+      ],
+      "unbudgeted": false,
+      "rationale": "The business core requires role-based authorization for dispatchers/drivers (AUTH-004) and delivery performance reporting (REPORT-003), both directly matching described responsibilities (order/route management, shipment tracking, tariffs and operational KPIs)."
+    },
+    {
+      "name": "SAP ERP Integration",
+      "estimated_hours": 506.0,
+      "reference_budget_ids": [
+        "BUD-2024-031"
+      ],
+      "unbudgeted": false,
+      "rationale": "Nightly and event-driven stock synchronization with an ERP (INV-004) aligns closely with SAP integration responsibilities including mapping, middleware and retry handling."
+    },
+    {
+      "name": "Mobile Application",
+      "estimated_hours": 310.5,
+      "reference_budget_ids": [
+        "BUD-2022-052",
+        "BUD-2024-014"
+      ],
+      "unbudgeted": false,
+      "rationale": "A cross-platform offline-friendly Flutter client (UI-004) matches the iOS/Android offline driver app requirement, and the dispatcher/driver role-based JWT auth (AUTH-004) is directly relevant for driver access and roles."
+    },
+    {
+      "name": "Analytics Dashboard",
+      "estimated_hours": 161.0,
+      "reference_budget_ids": [
+        "BUD-2022-052"
+      ],
+      "unbudgeted": false,
+      "rationale": "Weekly delivery performance reports with on-time rate and cost-per-km (REPORT-003) are directly comparable to the requested KPIs, trend visualization and alerting for delivery operations."
+    },
+    {
+      "name": "Platform Consolidation & Scope",
+      "estimated_hours": 322.0,
+      "reference_budget_ids": [
+        "BUD-2023-087"
+      ],
+      "unbudgeted": false,
+      "rationale": "Structured-records replacement work (EHR-003) is the closest historical analogue for replacing manual/spreadsheet processes and consolidating distributed functionality into a single system, though it is not a perfect match."
+    },
+    {
+      "name": "Technical Architecture & Infrastructure",
+      "estimated_hours": 0.0,
+      "reference_budget_ids": [],
+      "unbudgeted": true,
+      "rationale": "No provided historical chunk represents pure technical-architecture definition or platform-wide stack/infrastructure design decisions, so none are comparable."
+    }
+  ],
+  "total_hours": 1449.0,
+  "confidence": "medium",
+  "assumptions": [
+    "Comparability requires close functional or operational match (not just shared keywords or sector).",
+    "Authorization and reporting chunks from the delivery-related budget (BUD-2022-052) are applicable to multiple components (business core and mobile) because they explicitly reference dispatchers/drivers and delivery metrics.",
+    "ERP stock synchronisation (INV-004) is representative of SAP IDoc/middleware integrations with retries for transactional syncs.",
+    "Platform consolidation is treated as a legacy-replacement effort; the EHR chunk was chosen as the closest example of replacing manual/legacy record processes, but scope alignment is uncertain.",
+    "No hours were invented for components without comparable historical chunks; those will be treated as unbudgeted."
+  ]
+}

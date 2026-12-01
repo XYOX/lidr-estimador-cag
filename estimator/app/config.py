@@ -92,6 +92,12 @@ class Settings(BaseSettings):
     # Safeguard against a loop that never converges (each iteration is one model call).
     AGENT_MAX_ITERATIONS: int = 10
 
+    # --- Session 13 fields (LangGraph estimation graph + observability) ---
+    GRAPH_MODEL: str = "gpt-5-mini"
+    GRAPH_REASONING_EFFORT: Literal["minimal", "low", "medium", "high"] = "low"
+    # Print the Logfire span tree to the console (useful locally; remote export needs LOGFIRE_TOKEN).
+    LOGFIRE_CONSOLE: bool = False
+
     @model_validator(mode="after")
     def validate_at_least_one_api_key(self) -> "Settings":
         """LiteLLM may try either provider via fallback, so we require at least one key."""

@@ -32,10 +32,17 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
+def include_object(obj, name, type_, reflected, compare_to) -> bool:
+    """Skip tables owned by the LangGraph checkpointer: it creates and migrates them itself."""
+    return not (type_ == "table" and reflected and name.startswith("checkpoint"))
+
+
 def do_run_migrations(connection: Connection) -> None:
     # Without this, `alembic check` cannot reflect the `vector` column type.
     connection.dialect.ischema_names["vector"] = pgvector.sqlalchemy.Vector
-    context.configure(connection=connection, target_metadata=target_metadata)
+    context.configure(
+        connection=connection, target_metadata=target_metadata, include_object=include_object
+    )
     with context.begin_transaction():
         context.run_migrations()
 

@@ -170,3 +170,8 @@ def render_rag_estimation_prompt(
 def render_agent_system_prompt(version: str = "v1") -> str:
     """Render the system prompt of the estimation agent."""
     return _env.get_template(f"agent/{version}/system.j2").render()
+
+
+def render_graph_prompt(name: str, version: str = "v1") -> str:
+    """Render the system prompt of one node of the estimation graph."""
+    return _env.get_template(f"graph/{version}/{name}.j2").render()

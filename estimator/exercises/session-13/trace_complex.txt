@@ -1,0 +1,62 @@
+12:46:17.845 estimation run
+12:46:17.855   node: extract_requirements
+12:46:18.137     POST api.openai.com/v1/responses
+12:46:29.251     requirements extracted
+12:46:29.252   node: classify_components
+12:46:29.254     POST api.openai.com/v1/responses
+12:46:37.190     components classified
+12:46:37.193   node: search_budgets
+12:46:37.193     search component
+12:46:37.285       POST api.openai.com/v1/embeddings
+12:46:38.386       BEGIN;
+12:46:38.387       select pg_catalog.version()
+12:46:38.389       select current_schema()
+12:46:38.390       show transaction isolation level
+12:46:38.391       show standard_conforming_strings
+12:46:38.391       ROLLBACK;
+12:46:38.395       BEGIN;
+12:46:38.407       SELECT chunks.id,…S distance FROM chunks
+12:46:38.413       SELECT chunks.id,…)) AS rank FROM chunks WHERE …
+12:46:42.311       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/modules.json
+12:46:42.492       GET huggingface.co/api/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+12:46:42.619       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/config.json
+12:46:42.739       HEAD huggingface.co/api/resolve-cache/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/1427fd652930e4ba29e8149678df786c240d8825/config.json
+12:46:42.781       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/adapter_config.json
+12:46:42.906       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/config.json
+12:46:43.030       HEAD huggingface.co/api/resolve-cache/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/1427fd652930e4ba29e8149678df786c240d8825/config.json
+12:46:43.188       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/processor_config.json
+12:46:43.312       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/preprocessor_config.json
+12:46:43.436       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/video_preprocessor_config.json
+12:46:43.565       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/preprocessor_config.json
+12:46:43.695       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/tokenizer_config.json
+12:46:43.824       HEAD huggingface.co/api/resolve-cache/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/1427fd652930e4ba29e8149678df786c240d8825/tokenizer_config.json
+12:46:43.857       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/config.json
+12:46:43.978       HEAD huggingface.co/api/resolve-cache/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/1427fd652930e4ba29e8149678df786c240d8825/config.json
+12:46:44.012       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/config.json
+12:46:44.134       HEAD huggingface.co/api/resolve-cache/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/1427fd652930e4ba29e8149678df786c240d8825/config.json
+12:46:44.167       HEAD huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/tokenizer_config.json
+12:46:44.289       HEAD huggingface.co/api/resolve-cache/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/1427fd652930e4ba29e8149678df786c240d8825/tokenizer_config.json
+12:46:44.325       GET huggingface.co/api/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/main/additional_chat_templates ? expand='false' & recursive='false'
+12:46:44.447       GET huggingface.co/api/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/tree/main ? expand='false' & recursive='true'
+12:46:45.557       GET huggingface.co/api/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+12:46:46.785       budgets found
+12:46:46.785     search component
+12:46:46.787       POST api.openai.com/v1/embeddings
+12:46:47.238       SELECT chunks.id,…S distance FROM chunks
+12:46:47.250       SELECT chunks.id,…)) AS rank FROM chunks WHERE …
+12:46:47.379       budgets found
+12:46:47.379     search component
+12:46:47.381       POST api.openai.com/v1/embeddings
+12:46:48.010       SELECT chunks.id,…S distance FROM chunks
+12:46:48.018       SELECT chunks.id,…)) AS rank FROM chunks WHERE …
+12:46:48.148       budgets found
+12:46:48.149     search component
+12:46:48.151       POST api.openai.com/v1/embeddings
+12:46:48.497       SELECT chunks.id,…S distance FROM chunks
+12:46:48.501       SELECT chunks.id,…)) AS rank FROM chunks WHERE …
+12:46:48.615       budgets found
+12:46:48.619   node: generate_estimate
+12:46:48.625     POST api.openai.com/v1/responses
+12:47:05.290   node: validate_and_consolidate
+12:47:05.290     validation done
+12:47:05.311 ROLLBACK;

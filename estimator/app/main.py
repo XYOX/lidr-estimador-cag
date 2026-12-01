@@ -7,6 +7,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import get_settings
 from app.agent import router as agent_router
 from app.embedding_pipeline import router as embeddings_router
+from app.graph import router as graph_router
+from app.graph.checkpointer import close_checkpointer
+from app.graph.observability import configure_observability
 from app.routers import estimations, sessions
 
 
@@ -43,6 +46,7 @@ async def lifespan(app: FastAPI):
     settings = get_settings()
     log.info("application_started", environment=settings.APP_ENV)
     yield
+    await close_checkpointer()
     log.info("application_shutdown")
 
 
@@ -67,6 +71,8 @@ app.include_router(estimations.router)
 app.include_router(sessions.router)
 app.include_router(embeddings_router.router)
 app.include_router(agent_router.router)
+app.include_router(graph_router.router)
+configure_observability(app)
 
 
 @app.get("/health")

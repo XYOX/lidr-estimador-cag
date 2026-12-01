@@ -1,0 +1,58 @@
+thread_id=est-complex-002 model=gpt-5-mini effort=low
+NODE extract_requirements         11.4s  -> requirements=6 items
+NODE classify_components           7.9s  -> components=4 items
+NODE search_budgets               11.4s  -> budget_matches=20 items
+NODE generate_estimate            16.7s  -> estimate={'summary': 'Selected historical chunks 
+NODE validate_and_consolidate      0.0s  -> errors=0 items
+NODE finalize_validated            0.0s  -> status=validated
+TOTAL 47.5s
+STATUS validated
+{
+  "summary": "Selected historical chunks that implement directly comparable functionality: routing solver and dispatcher auth for the core backend; ERP-style stock synchronization for SAP integration; cross-platform offline-friendly mobile client for drivers; delivery reports and telemetry ingestion for management analytics.",
+  "components": [
+    {
+      "name": "Order & Routing Backend",
+      "estimated_hours": 310.5,
+      "reference_budget_ids": [
+        "BUD-2022-052"
+      ],
+      "unbudgeted": false,
+      "rationale": "The routing solver implements route assignment/optimisation and the JWT-based dispatcher/driver auth chunk provides the domain-appropriate authorization patterns required by the backend API."
+    },
+    {
+      "name": "SAP ERP Integration",
+      "estimated_hours": 506.0,
+      "reference_budget_ids": [
+        "BUD-2024-031"
+      ],
+      "unbudgeted": false,
+      "rationale": "Nightly and event-driven stock synchronization with an ERP is the same class of integration work (IDoc/stock/customer sync, middleware and error/retry handling) required for SAP."
+    },
+    {
+      "name": "Driver Mobile App",
+      "estimated_hours": 483.0,
+      "reference_budget_ids": [
+        "BUD-2024-014"
+      ],
+      "unbudgeted": false,
+      "rationale": "A Flutter cross-platform client with offline-friendly behavior and simple UI matches the required driver app functionality (offline sync, simple UX, iOS/Android)."
+    },
+    {
+      "name": "Management Analytics Dashboard",
+      "estimated_hours": 287.5,
+      "reference_budget_ids": [
+        "BUD-2022-052"
+      ],
+      "unbudgeted": false,
+      "rationale": "Weekly delivery performance reporting provides the KPI/reporting baseline while telemetry ingestion supplies the live/detailed data needed for dashboards, filtering and anomaly alerts."
+    }
+  ],
+  "total_hours": 1587.0,
+  "confidence": "medium",
+  "assumptions": [
+    "Authentication chunks specific to retail banking (OAuth/OpenID with banking features) are not considered comparable to logistics/driver authentication requirements.",
+    "Reporting and telemetry chunks are treated as distinct but complementary for analytics (both were selected where appropriate).",
+    "No additional hidden integration work or platform constraints (e.g., proprietary SAP modules or legacy middleware) materially change comparability.",
+    "If a component requires functionality not present in any candidate, it is intentionally left unreferenced rather than approximated."
+  ]
+}
