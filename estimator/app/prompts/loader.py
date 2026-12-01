@@ -165,3 +165,8 @@ def render_rag_estimation_prompt(
     system = _env.get_template(f"rag_estimation/{version}/system.j2").render(**context)
     user = _env.get_template(f"rag_estimation/{version}/user.j2").render(**context)
     return system, user
+
+
+def render_agent_system_prompt(version: str = "v1") -> str:
+    """Render the system prompt of the estimation agent."""
+    return _env.get_template(f"agent/{version}/system.j2").render()
